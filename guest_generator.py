@@ -657,6 +657,7 @@ def _save_account_record(data: Dict[str, Any], output_filename: Optional[str] = 
                         existing = content
             except Exception:
                 existing = []
+        # Deduplicate by uid
         for acc in existing:
             if str(acc.get("uid")) == str(data.get("uid")):
                 return
@@ -967,7 +968,7 @@ if __name__ == "__main__":
     def _print_cb(msg):
         print(f"[*] {msg}")
     res = AccountGenerator.generate_batch(count=4, region="BD", prefix="Alif", callback=_print_cb)
-    print(f"\nCompleted! Generated {len(res)} accounts.")
+    print(f"
+Completed! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
-```[cite: 2]
